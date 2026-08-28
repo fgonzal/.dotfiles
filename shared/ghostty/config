@@ -36,6 +36,14 @@ palette = 10=#9cbb72
 # macOS only, ignored elsewhere
 macos-titlebar-style = tabs
 
+# Claude Code marks each assistant turn with U+23FA (BLACK CIRCLE FOR RECORD).
+# The default text font does not carry that codepoint, so ghostty falls back and
+# Noto Color Emoji wins it -- the marker renders as a boxed emoji instead of a
+# plain filled circle (and orange when a VS16 selector is present). Pin it to a
+# monochrome symbol font. U+25CF, which older Claude builds used, is covered by
+# the text font and never had the problem.
+font-codepoint-map = U+23FA=Noto Sans Symbols 2
+
 # Host-specific overrides. The `?` makes it optional, so a machine without
 # the file still starts cleanly.
 config-file = ?config.local
