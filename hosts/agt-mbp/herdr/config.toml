@@ -1,0 +1,8 @@
+
+[ui]
+# Show which machine the panes actually run on. Resolved on the herdr server,
+# so a `herdr --remote` attach shows the REMOTE host, not the one you typed it
+# on. The outer window title does the same via ui.window_title, which already
+# defaults to "{hostname}: {workspace}" — this puts it inside herdr too, where
+# it is visible regardless of what the window manager shows.
+tab_bar_right = [{ type = "hostname" }]
