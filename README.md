@@ -22,6 +22,7 @@ on macOS.
 | `hosts/archwork/hypr/*.lua`                 | `~/.config/hypr/`                |
 | `hosts/archwork/omarchy/shell.json`         | `~/.config/omarchy/shell.json`   |
 | `hosts/agt-mbp/zsh/.zshrc`                  | `~/.zshrc`                       |
+| `hosts/agt-mbp/bash/.bash_profile`          | `~/.bash_profile`                |
 | `hosts/macbook/bash/.bash_profile`          | `~/.bash_profile`                |
 
 `shared/ghostty/config` ends with `config-file = ?config.local`, which ghostty
@@ -54,9 +55,13 @@ a machine with no `config.local` still starts.
   forking the whole file into `hosts/<name>/herdr/`.
 - `hosts/macbook/` is an **older, retired** Mac (iTerm2, adoptopenjdk-8), not
   `agt-mbp`. Kept for reference.
-- `.bash_profile` is macOS-only (Homebrew paths, `/Users/...`, iTerm2), so it
-  lives under a host directory rather than `shared/`. `archwork` uses the stock
-  Arch three-liner and has nothing worth tracking.
+- `.bash_profile` is macOS-only, so it lives under a host directory rather than
+  `shared/`. `archwork` uses the stock Arch three-liner and has nothing worth
+  tracking. `hosts/agt-mbp/bash/.bash_profile` was written by the SDKMAN
+  installer and is regenerable, but it is load-bearing: the interactive shell
+  there is zsh, while builds run through `bash -lc`, which sources this file to
+  put the pinned JDK/Gradle/Ant on PATH. `hosts/macbook/`'s copy is the older
+  machine's and hardcodes `/Users/fgonzalez`; agt-mbp's uses `$HOME`.
 - `shared/nvim/` was synced from `archwork` on 2026-08-13. Editor state
   (`swap/`, `undo/`, `backup/`) and `.bak` files are deliberately not tracked.
 - This repo is **public**. Nothing with credentials goes in it.
