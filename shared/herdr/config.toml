@@ -1,3 +1,4 @@
+onboarding = false
 
 [ui]
 # Show which machine the panes actually run on. Resolved on the herdr server,

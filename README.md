@@ -9,6 +9,7 @@ Copy `shared/` on every machine, then the matching `hosts/<hostname>/`.
 | ------------------------ | ---------------------------- |
 | `shared/ghostty/config`  | `~/.config/ghostty/config`   |
 | `shared/nvim/`           | `~/.config/nvim/`            |
+| `shared/herdr/config.toml` | `~/.config/herdr/config.toml` |
 
 ## hosts/<hostname>/ -- machine-specific, layered on top
 
@@ -21,7 +22,6 @@ on macOS.
 | `hosts/archwork/hypr/*.lua`                 | `~/.config/hypr/`                |
 | `hosts/archwork/omarchy/shell.json`         | `~/.config/omarchy/shell.json`   |
 | `hosts/agt-mbp/zsh/.zshrc`                  | `~/.zshrc`                       |
-| `hosts/agt-mbp/herdr/config.toml`           | `~/.config/herdr/config.toml`    |
 | `hosts/macbook/bash/.bash_profile`          | `~/.bash_profile`                |
 
 `shared/ghostty/config` ends with `config-file = ?config.local`, which ghostty
@@ -46,9 +46,12 @@ a machine with no `config.local` still starts.
   locale name) and a zsh translation of archwork's bash prompt. The prompt glyph
   is **U+EA9F**, private-use, so it needs a Nerd Font in whatever terminal draws
   it -- including when `herdr --remote` renders those panes elsewhere.
-- `hosts/agt-mbp/herdr/config.toml` sets `ui.tab_bar_right` so the tab row names
-  the host the panes run on. It is per-host rather than shared only because
-  `archwork`'s herdr config is not tracked here yet.
+- `shared/herdr/config.toml` sets `ui.tab_bar_right` so the tab row names the
+  host the panes actually run on -- resolved on the herdr server, so a
+  `herdr --remote` attach shows the remote machine. Both hosts run this file
+  byte-identical. Note herdr has **no include mechanism** like ghostty's
+  `config-file = ?config.local`, so anything genuinely host-specific means
+  forking the whole file into `hosts/<name>/herdr/`.
 - `hosts/macbook/` is an **older, retired** Mac (iTerm2, adoptopenjdk-8), not
   `agt-mbp`. Kept for reference.
 - `.bash_profile` is macOS-only (Homebrew paths, `/Users/...`, iTerm2), so it
