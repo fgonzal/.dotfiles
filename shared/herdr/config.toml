@@ -7,3 +7,15 @@ onboarding = false
 # defaults to "{hostname}: {workspace}" — this puts it inside herdr too, where
 # it is visible regardless of what the window manager shows.
 tab_bar_right = [{ type = "hostname" }]
+
+# The agents panel's second row is the agent name ("claude") by default, which
+# carries no information when every agent is Claude. Swap it for the task title
+# Claude already publishes as its terminal title, so the panel says WHAT each
+# session is working on. `_stripped` drops the leading spinner glyph, so the row
+# does not churn on every animation frame.
+# Add "agent" back to row 2 if you start running mixed agent types.
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "workspace", "tab"],
+  ["terminal_title_stripped"],
+]
