@@ -17,5 +17,5 @@ tab_bar_right = [{ type = "hostname" }]
 [ui.sidebar.agents]
 rows = [
   ["state_icon", "workspace", "tab"],
-  ["terminal_title_stripped"],
+  ["$summary", "terminal_title_stripped"],
 ]
