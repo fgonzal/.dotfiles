@@ -8,14 +8,24 @@ onboarding = false
 # it is visible regardless of what the window manager shows.
 tab_bar_right = [{ type = "hostname" }]
 
-# The agents panel's second row is the agent name ("claude") by default, which
-# carries no information when every agent is Claude. Swap it for the task title
-# Claude already publishes as its terminal title, so the panel says WHAT each
-# session is working on. `_stripped` drops the leading spinner glyph, so the row
-# does not churn on every animation frame.
-# Add "agent" back to row 2 if you start running mixed agent types.
+# One line per agent saying what it is working on NOW.
+#
+# Row 2 is deliberately $summary alone, not Claude's terminal title: that title
+# is written early in a session and never refreshed, so in a long session it
+# describes the first task, not the current one. It also carries an animated
+# spinner glyph that `terminal_title_stripped` does NOT strip (U+25D0-25D3),
+# which re-renders the row on every frame while an agent works.
+#
+# $summary is pane metadata the agent sets itself:
+#   herdr pane report-metadata "$HERDR_PANE_ID" --source claude:topic \
+#     --token summary="<what I am working on>"
+# ~/.claude/CLAUDE.md instructs every session to keep it current. If a session
+# never sets it, this row simply disappears and row 1 (workspace/tab) remains.
+#
+# Do NOT put two tokens on one row: herdr truncates each token separately, so
+# they render mutually mangled rather than one taking precedence.
 [ui.sidebar.agents]
 rows = [
   ["state_icon", "workspace", "tab"],
-  ["$summary", "terminal_title_stripped"],
+  ["$summary"],
 ]
